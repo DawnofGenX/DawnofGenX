@@ -21,13 +21,16 @@
     "roles": ["ML systems", "LLM evaluation", "edge AI", "physical AI"]
   },
   "metrics": {
-    "upstream_merged_prs": 18,
-    "total_merged_prs": 62,
-    "open_upstream_prs": 29
+    "upstream_bugfix_prs_merged": 18,
+    "upstream_merged_prs_incl_directory": 20,
+    "total_merged_prs": 64,
+    "open_upstream_prs": 37,
+    "open_upstream_code_prs": 33,
+    "open_upstream_directory_prs": 4
   },
   "projects": [
-    {"name": "quant-regress", "url": "https://github.com/DawnofGenX/quant-regress", "pypi": "quant-regress"},
-    {"name": "CiteSure", "url": "https://github.com/DawnofGenX/citesure", "pypi": "citesure"},
+    {"name": "quant-regress", "url": "https://github.com/DawnofGenX/quant-regress", "pypi": "quant-regress", "version": "1.3.0"},
+    {"name": "CiteSure", "url": "https://github.com/DawnofGenX/citesure", "pypi": "citesure", "version": "0.2.3", "mcp_registry": "io.github.DawnofGenX/citesure", "glama": "https://glama.ai/mcp/servers/DawnofGenX/citesure"},
     {"name": "Vishwas", "url": "https://github.com/DawnofGenX/vishwas", "pypi": "vishwas"},
     {"name": "UARTScope", "url": "https://github.com/DawnofGenX/uartscope"},
     {"name": "newstack", "url": "https://github.com/DawnofGenX/newstack", "pypi": "newstack"},
