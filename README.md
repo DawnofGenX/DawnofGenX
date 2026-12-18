@@ -73,6 +73,14 @@ The common thread: read the codebase, write the failing test first, make the sma
 
 ---
 
+## ✍️ Writing
+
+- [Measurement-first engineering: what hardware, safety, and a 0.5B model taught me about "does it work?"](https://dev.to/dawnofgenx/measurement-first-engineering-what-hardware-safety-and-a-05b-model-taught-me-about-does-it-4g7f)
+- [Perplexity looked fine. Accuracy was 3.3%.](https://dev.to/dawnofgenx/perplexity-looked-fine-accuracy-was-33-hn2)
+- [I rejected a model that passed everyone else's benchmark](https://dev.to/dawnofgenx/i-rejected-a-model-that-passed-everyone-elses-benchmark-33gm)
+
+---
+
 ## 🛠️ Stack
 
 - **Languages** — Python, C, TypeScript
