@@ -1,6 +1,6 @@
 # Hi, I'm Priyansh Kansara 👋
 
-**Applied ML & Embedded Systems Engineer** — building **ML systems & Edge AI** (CPU-only LLM quantization regression gates, local verification tooling, and embedded telemetry/firmware in Python and C) alongside upstream fixes in libraries I don't own. 2nd-year Electronics & Telecommunication at KJ Somaiya College of Engineering (CGPA 9.15/10).
+**Applied ML & Embedded Systems Engineer** — building **ML systems & Edge AI** (CPU-only LLM quantization regression gates, local verification tooling, and embedded telemetry/firmware in Python and C) alongside upstream fixes in libraries I don't own. 2nd-year Electronics & Telecommunication at KJ Somaiya College of Engineering (CGPA 9.15/10, class of 2029).
 
 I work at the seam between model evaluation, edge constraints, and hardware telemetry: task-level measurements that survive review, evidence contracts that abstain instead of guessing, and CI gates that fail when a quantized model silently loses capability.
 
@@ -76,4 +76,4 @@ I keep a [public devlog](https://github.com/DawnofGenX/devlog) — one dated ent
 
 ---
 
-**Open to** ML Systems, Edge AI, and Physical AI internships — available now.
+**Open to** ML Systems, Edge AI, and Physical AI internships — available for **part-time remote work now** and a **Summer 2027 internship**.
