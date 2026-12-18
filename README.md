@@ -86,6 +86,7 @@ I keep a [public devlog](https://github.com/DawnofGenX/devlog) — one dated ent
 
 ## 📬 Connect
 
+- **Resume** — [PDF, one page](assets/priyansh-kansara-resume.pdf)
 - **Email** — [pkansara0412@gmail.com](mailto:pkansara0412@gmail.com)
 - **LinkedIn** — [linkedin.com/in/priyansh-kansara-a35826368](https://www.linkedin.com/in/priyansh-kansara-a35826368/)
 - **Portfolio** — https://dawnofgenx.github.io
