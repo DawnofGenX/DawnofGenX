@@ -1,0 +1,28 @@
+# Priyansh Kansara (DawnofGenX)
+
+> Agent & eval engineer building CPU-only verification and eval tooling in Python.
+> 2nd-year B.Tech ENTC at KJ Somaiya College of Engineering (CGPA 9.15/10, class of 2029), Mumbai.
+
+## Availability
+- Part-time remote work: available now
+- Summer 2027 internship (May–Aug 2027): ML systems, LLM evaluation, edge AI, physical AI
+- Remote or hybrid; based in Mumbai (IST)
+
+## Proof
+- 18 merged upstream OSS PRs (bokeh ×4, filelock ×3, atuin, pipx, pytest-cov, fd, dprint, pyparsing, pydantic-settings, importlib_metadata, more-itertools)
+- 62 merged PRs total; 29 open upstream PRs
+
+## Projects
+- quant-regress: CI gate for quantization damage on CPU; measured Qwen2.5-0.5B int8 arithmetic 33.3% → 3.3%. https://github.com/DawnofGenX/quant-regress
+- CiteSure: local citation verifier (MCP server + CLI) that abstains instead of guessing. https://github.com/DawnofGenX/citesure
+- Vishwas: zero-cloud CPU-only verification & safety platform. https://github.com/DawnofGenX/vishwas
+- UARTScope: "Wireshark for microcontrollers" — UART/I2C/SPI/CAN/Modbus telemetry and decoders. https://github.com/DawnofGenX/uartscope
+- newstack: zero-dependency stack scaffolder with CI-proven starters. https://github.com/DawnofGenX/newstack
+- InvoiceFlow: explainable multi-agent accounts-payable platform. https://github.com/DawnofGenX/invoiceflow
+
+## Links
+- Profile: https://github.com/DawnofGenX
+- Portfolio: https://dawnofgenx.github.io
+- Resume: https://raw.githubusercontent.com/DawnofGenX/DawnofGenX/main/assets/priyansh-kansara-resume.pdf
+- Email: pkansara0412@gmail.com
+- Machine-readable: https://github.com/DawnofGenX/DawnofGenX/blob/main/resume.json

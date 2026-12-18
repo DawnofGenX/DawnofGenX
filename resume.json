@@ -1,0 +1,36 @@
+{
+  "name": "Priyansh Kansara",
+  "github": "DawnofGenX",
+  "location": "Mumbai, India",
+  "timezone": "Asia/Kolkata",
+  "email": "pkansara0412@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/priyansh-kansara-a35826368/",
+  "portfolio": "https://dawnofgenx.github.io",
+  "resume_pdf": "https://raw.githubusercontent.com/DawnofGenX/DawnofGenX/main/assets/priyansh-kansara-resume.pdf",
+  "headline": "Agent & eval engineer — CPU-only verification/eval tooling in Python",
+  "education": {
+    "institution": "KJ Somaiya College of Engineering, Mumbai",
+    "degree": "B.Tech Electronics and Telecommunication (ENTC)",
+    "period": "2025-2029",
+    "expected_graduation": 2029,
+    "cgpa": 9.15
+  },
+  "availability": {
+    "part_time_remote": "available now",
+    "internship": "Summer 2027 (May-Aug 2027)",
+    "roles": ["ML systems", "LLM evaluation", "edge AI", "physical AI"]
+  },
+  "metrics": {
+    "upstream_merged_prs": 18,
+    "total_merged_prs": 62,
+    "open_upstream_prs": 29
+  },
+  "projects": [
+    {"name": "quant-regress", "url": "https://github.com/DawnofGenX/quant-regress", "pypi": "quant-regress"},
+    {"name": "CiteSure", "url": "https://github.com/DawnofGenX/citesure", "pypi": "citesure"},
+    {"name": "Vishwas", "url": "https://github.com/DawnofGenX/vishwas", "pypi": "vishwas"},
+    {"name": "UARTScope", "url": "https://github.com/DawnofGenX/uartscope"},
+    {"name": "newstack", "url": "https://github.com/DawnofGenX/newstack", "pypi": "newstack"},
+    {"name": "InvoiceFlow", "url": "https://github.com/DawnofGenX/invoiceflow"}
+  ]
+}
