@@ -10,9 +10,9 @@
 
 ## Flagship Suite
 - quant-regress (PyPI 2.1.0): Zero-GPU paired CI regression gate + BFCL v3/v4 4-bucket adapter; measured Qwen3-4B Weight x KV one-way abstention collapse (15/0 on irrelevance). https://github.com/DawnofGenX/quant-regress
-- mcp-chaos (PyPI 0.1.0): Wire-level JSON-RPC 2.0 fault-injection proxy (stdio + HTTP) + optional Inspect AI plugin; Qwen3-4B Colab T4 pass rate dropped 95% -> 65% (p=0.03125) with 5/5 injection leaks incl. unauthorized $5,000 transfer. https://github.com/DawnofGenX/mcp-chaos
+- mcp-chaos (PyPI 0.1.0): Wire-level JSON-RPC 2.0 fault-injection proxy (stdio + HTTP) + optional Inspect AI plugin; 2-model n=100 Colab T4 eval: Qwen3-4B dropped 98% -> 49% (p=3.18e-13; 24/25 injection leaks, 7 double-writes) and Qwen2.5-3B dropped 77% -> 33% (p=1.14e-13; 0/25 truncated-read survival). https://github.com/DawnofGenX/mcp-chaos
 - quant-regress-ort (C++20): ONNX Runtime v1.32.0 CPU/CUDA precision backend; 2.67x CPU QDQ INT8 ResNet-18 speedup vs. CUDA Memcpy fallback. https://github.com/DawnofGenX/quant-regress-ort
-- libero-vla-quant-suite (Docker/OSMesa): Observation-aligned LIBERO quantized-VLA suite; SmolVLA RTX 5090 Laptop 24 GB dropped 100% (BF16) -> 48% (INT8, 4% grip flip) -> 2% (NF4). https://github.com/DawnofGenX/libero-vla-quant-suite
+- libero-vla-quant-suite (Docker/EGL/OSMesa): Closed-loop & observation-aligned LIBERO quantized-VLA suite; SmolVLA closed-loop task_success (Colab T4, n=20, n_action_steps=5) fell 85% (FP16) -> 80% (INT8) -> 55% (NF4, p=0.0703, 1.53x slower, flat 2,153 MB VRAM); open-loop (n=50, RTX 5090 Laptop 24 GB) dropped 100% -> 48% -> 2%. https://github.com/DawnofGenX/libero-vla-quant-suite
 - CiteSure (PyPI 0.2.3): Local 3-tier citation verifier (MCP server + CLI) with first-class abstention. https://github.com/DawnofGenX/citesure
 - UARTScope (v2.3.0): Embedded telemetry & protocol analyzer (UART/I2C/SPI/CAN/Modbus/MQTT). https://github.com/DawnofGenX/uartscope
 
