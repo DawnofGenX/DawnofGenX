@@ -7,7 +7,7 @@
   "linkedin": "https://www.linkedin.com/in/priyansh-kansara-a35826368/",
   "portfolio": "https://dawnofgenx.github.io",
   "resume_pdf": "https://raw.githubusercontent.com/DawnofGenX/DawnofGenX/main/assets/priyansh-kansara-resume.pdf",
-  "headline": "Agent & eval engineer — CPU-only verification/eval tooling in Python",
+  "headline": "AI evaluation, inference reliability & physical-AI precision engineer",
   "education": {
     "institution": "KJ Somaiya College of Engineering, Mumbai",
     "degree": "B.Tech Electronics and Telecommunication (ENTC)",
@@ -18,22 +18,23 @@
   "availability": {
     "part_time_remote": "available now",
     "internship": "Summer 2027 (May-Aug 2027)",
-    "roles": ["ML systems", "LLM evaluation", "edge AI", "physical AI"]
-  },
-  "metrics": {
-    "upstream_bugfix_prs_merged": 18,
-    "upstream_merged_prs_incl_directory": 20,
-    "total_merged_prs": 64,
-    "open_upstream_prs": 37,
-    "open_upstream_code_prs": 33,
-    "open_upstream_directory_prs": 4
+    "roles": ["AI evaluation", "inference systems", "edge AI", "physical AI"]
   },
   "projects": [
-    {"name": "quant-regress", "url": "https://github.com/DawnofGenX/quant-regress", "pypi": "quant-regress", "version": "1.3.0"},
+    {"name": "quant-regress", "url": "https://github.com/DawnofGenX/quant-regress", "pypi": "quant-regress", "version": "2.1.0"},
+    {"name": "mcp-chaos", "url": "https://github.com/DawnofGenX/mcp-chaos", "pypi": "mcp-chaos", "version": "0.1.0"},
+    {"name": "quant-regress-ort", "url": "https://github.com/DawnofGenX/quant-regress-ort", "language": "C++20"},
+    {"name": "libero-vla-quant-suite", "url": "https://github.com/DawnofGenX/libero-vla-quant-suite"},
     {"name": "CiteSure", "url": "https://github.com/DawnofGenX/citesure", "pypi": "citesure", "version": "0.2.3", "mcp_registry": "io.github.DawnofGenX/citesure", "glama": "https://glama.ai/mcp/servers/DawnofGenX/citesure"},
-    {"name": "Vishwas", "url": "https://github.com/DawnofGenX/vishwas", "pypi": "vishwas"},
-    {"name": "UARTScope", "url": "https://github.com/DawnofGenX/uartscope"},
-    {"name": "newstack", "url": "https://github.com/DawnofGenX/newstack", "pypi": "newstack"},
-    {"name": "InvoiceFlow", "url": "https://github.com/DawnofGenX/invoiceflow"}
+    {"name": "Vishwas", "url": "https://github.com/DawnofGenX/vishwas"},
+    {"name": "UARTScope", "url": "https://github.com/DawnofGenX/uartscope", "version": "2.3.0"}
+  ],
+  "selected_open_prs": [
+    "ShishirPatil/gorilla#1425",
+    "microsoft/onnxruntime#34683",
+    "google-deepmind/mujoco#4187",
+    "LMCache/LMCache#7679",
+    "DLR-RM/stable-baselines3#2310",
+    "Farama-Foundation/Gymnasium#1945"
   ]
 }

@@ -1,24 +1,24 @@
 # Priyansh Kansara (DawnofGenX)
 
-> Agent & eval engineer building CPU-only verification and eval tooling in Python.
+> AI evaluation, inference reliability & physical-AI precision engineer.
 > 2nd-year B.Tech ENTC at KJ Somaiya College of Engineering (CGPA 9.15/10, class of 2029), Mumbai.
 
 ## Availability
 - Part-time remote work: available now
-- Summer 2027 internship (May–Aug 2027): ML systems, LLM evaluation, edge AI, physical AI
+- Summer 2027 internships (May-Aug 2027): AI evaluation, inference systems, edge/physical AI
 - Remote or hybrid; based in Mumbai (IST)
 
-## Proof
-- 18 merged upstream bug-fix PRs (bokeh ×4, filelock ×3, atuin, pipx, pytest-cov, fd, dprint, pyparsing, pydantic-settings, importlib_metadata, more-itertools, SlowBooks-Pro-2026 ×2)
-- 64 merged PRs total (incl. 2 awesome-list directory PRs); 37 open upstream PRs (33 code + 4 directory)
+## Flagship Suite
+- quant-regress (PyPI 2.1.0): Zero-GPU paired CI regression gate + BFCL v3/v4 4-bucket adapter; measured Qwen3-4B Weight x KV one-way abstention collapse (15/0 on irrelevance). https://github.com/DawnofGenX/quant-regress
+- mcp-chaos (PyPI 0.1.0): Wire-level JSON-RPC 2.0 fault-injection proxy (stdio + HTTP) + optional Inspect AI plugin; Qwen3-4B Colab T4 pass rate dropped 95% -> 65% (p=0.03125) with 5/5 injection leaks incl. unauthorized $5,000 transfer. https://github.com/DawnofGenX/mcp-chaos
+- quant-regress-ort (C++20): ONNX Runtime v1.32.0 CPU/CUDA precision backend; 2.67x CPU QDQ INT8 ResNet-18 speedup vs. CUDA Memcpy fallback. https://github.com/DawnofGenX/quant-regress-ort
+- libero-vla-quant-suite (Docker/OSMesa): Observation-aligned LIBERO quantized-VLA suite; SmolVLA RTX 5090 Laptop 24 GB dropped 100% (BF16) -> 48% (INT8, 4% grip flip) -> 2% (NF4). https://github.com/DawnofGenX/libero-vla-quant-suite
+- CiteSure (PyPI 0.2.3): Local 3-tier citation verifier (MCP server + CLI) with first-class abstention. https://github.com/DawnofGenX/citesure
+- UARTScope (v2.3.0): Embedded telemetry & protocol analyzer (UART/I2C/SPI/CAN/Modbus/MQTT). https://github.com/DawnofGenX/uartscope
 
-## Projects
-- quant-regress: CI gate for quantization damage on CPU; measured Qwen2.5-0.5B int8 arithmetic 33.3% → 3.3%. https://github.com/DawnofGenX/quant-regress
-- CiteSure: local citation verifier (MCP server + CLI) that abstains instead of guessing; PyPI 0.2.3, Official MCP Registry `io.github.DawnofGenX/citesure`, and Glama. https://github.com/DawnofGenX/citesure
-- Vishwas: zero-cloud CPU-only verification & safety platform. https://github.com/DawnofGenX/vishwas
-- UARTScope: "Wireshark for microcontrollers" — UART/I2C/SPI/CAN/Modbus telemetry and decoders. https://github.com/DawnofGenX/uartscope
-- newstack: zero-dependency stack scaffolder with CI-proven starters. https://github.com/DawnofGenX/newstack
-- InvoiceFlow: explainable multi-agent accounts-payable platform. https://github.com/DawnofGenX/invoiceflow
+## Selected Open Source
+- Merged: bokeh x4, filelock x3, kpex x2, agentes-chat x2, atuin, dprint, fd, more-itertools, pyparsing, pipx, pytest-cov, importlib_metadata, pydantic-settings
+- Selected open PRs: ShishirPatil/gorilla#1425, microsoft/onnxruntime#34683, google-deepmind/mujoco#4187, LMCache#7679-#7692, DLR-RM/stable-baselines3#2310-#2314, Farama-Foundation/Gymnasium#1945
 
 ## Links
 - Profile: https://github.com/DawnofGenX

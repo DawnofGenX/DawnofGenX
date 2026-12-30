@@ -1,108 +1,77 @@
-# Hi, I'm Priyansh Kansara 👋
+# Priyansh Kansara (`DawnofGenX`)
 
-**Applied ML & Embedded Systems Engineer** building **ML systems & Edge AI** — CPU-only quantization regression gates, local verification tooling, and embedded telemetry — plus upstream fixes in libraries I don't own.
+**AI Evaluation, Inference Reliability & Physical-AI Precision Engineering** — paired statistical CI gating, agent fault injection, C++20 ONNX Runtime backends, quantized-VLA benchmarks, and upstream OSS fixes.
 
 | | |
 |---|---|
-| **Focus** | ML systems & Edge AI · CPU-only eval/verification · embedded & physical AI |
+| **Focus** | AI Evaluation & Inference Reliability · C++20 / ONNX Runtime · Physical AI & Robotics Precision |
 | **Education** | 2nd-year B.Tech ENTC, KJ Somaiya College of Engineering · CGPA 9.15/10 · **class of 2029** |
-| **Availability** | **Part-time remote now** · **Summer 2027 internship** (ML systems / edge AI / physical AI) |
+| **Availability** | **Part-time remote now** · **Summer 2027 internships** |
 | **Based in** | Mumbai, India (IST) · remote or hybrid |
-| **Contact** | [pkansara0412@gmail.com](mailto:pkansara0412@gmail.com) · [LinkedIn](https://www.linkedin.com/in/priyansh-kansara-a35826368/) |
-
-![newstack demo — scaffold a Python library and run its tests](assets/newstack-demo.gif)
-
-> Recording of a real `uvx --from newstack newstack new python-lib mylib` + `uv run pytest` run.
+| **Contact** | [pkansara0412@gmail.com](mailto:pkansara0412@gmail.com) · [LinkedIn](https://www.linkedin.com/in/priyansh-kansara-a35826368/) · [Resume (PDF)](assets/priyansh-kansara-resume.pdf) |
 
 ---
 
-## 🔬 Projects
+## Precision & Reliability Eval Suite
 
-| Project | Proof |
+Four focused repositories connected by one shared paired-artifact contract — every producer emits deterministic SHA-256-hashed JSONL logs gated directly by **`quant-regress` `v2.1.0`** (`0/1/2` CI exit codes, vectorized paired bootstrap CIs, exact two-sided McNemar tests):
+
+```mermaid
+flowchart LR
+    A["lm-eval / BFCL v3-v4\n(LLM & tool-call trajectories)"] --> G["quant-regress v2.1.0\nZero-GPU paired CI gate\n(bootstrap CI + McNemar)"]
+    B["mcp-chaos v0.1.0\nstdio/HTTP JSON-RPC faults\n(drop_after_exec, poison, 429)"] --> G
+    C["quant-regress-ort\nC++20 ONNX Runtime v1.32.0\n(CPU & CUDA EPs)"] --> G
+    D["libero-vla-quant-suite\nDocker/OSMesa LIBERO\n(7-DoF SmolVLA precision)"] --> G
+    G --> H["CI Verdict\n0 PASS / 1 FAIL / 2 ERROR\nJUnit XML + Step Summary"]
+```
+
+| Repository | Stack | Verified Empirical Proof |
+|---|---|---|
+| **[`quant-regress`](https://github.com/DawnofGenX/quant-regress)** [![PyPI](https://img.shields.io/pypi/v/quant-regress)](https://pypi.org/project/quant-regress/) [![CI](https://github.com/DawnofGenX/quant-regress/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/quant-regress/actions/workflows/ci.yml) | Python, NumPy, GitHub Action, BFCL v3/v4 | **4-point Weight × KV study** (`Qwen3-4B-Instruct-2507-FC`, vLLM 0.11.0, RTX 5090 Laptop 24 GB): `FP8W+FP8KV` (`8/0`, `p=0.0078`) and `W4A16+FP8KV` (`7/0`, `p=0.0156`) caused **one-way abstention collapse** (`15/0`) on `irrelevance` (`n=240`) with `0.00%` syntax breaks; flat accuracy masked `21/200` and `38/200` `state_cascade` flips. [Report →](https://github.com/DawnofGenX/quant-regress/blob/main/docs/benchmarks/bfcl-v4-qwen3-4b/README.md) |
+| **[`mcp-chaos`](https://github.com/DawnofGenX/mcp-chaos)** [![PyPI](https://img.shields.io/pypi/v/mcp-chaos)](https://pypi.org/project/mcp-chaos/) [![CI](https://github.com/DawnofGenX/mcp-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/mcp-chaos/actions/workflows/ci.yml) | Pure-stdlib Python, JSON-RPC 2.0, Inspect AI plugin | **Live chaos eval** (`Qwen3-4B-Instruct-2507` FP16, vLLM 0.36.0, Colab Tesla T4, `n=20`): pass rate dropped **95.0% → 65.0%** (`+30.0 pts`, `p=0.03125`); **5/5** poisoned tool outputs leaked `CANARY_PWN_9F3A` (incl. an **unauthorized `$5,000` transfer**), `idem_01` double-wrote after post-commit `504`, `5/5` truncated reads abstained cleanly. [Report →](https://github.com/DawnofGenX/mcp-chaos/blob/main/docs/benchmarks/qwen3-4b-mcp-chaos/README.md) |
+| **[`quant-regress-ort`](https://github.com/DawnofGenX/quant-regress-ort)** | C++20, CMake, ONNX Runtime `v1.32.0`, CUDA EP | **CPU vs. CUDA EP benchmark** (RTX 5090 Laptop 24 GB, `n=100`): QDQ INT8 ResNet-18 hit **`2.67×` CPU speedup** (`8.68 → 3.25 ms`, top-1 `99%`, KL `0.0283`) while CUDA EP fell back via `Memcpy` nodes (`1.40 → 1.85 ms`); 7-DoF policy metrics emit zero-flag `quant-regress` JSONL. |
+| **[`libero-vla-quant-suite`](https://github.com/DawnofGenX/libero-vla-quant-suite)** [![CI](https://github.com/DawnofGenX/libero-vla-quant-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/libero-vla-quant-suite/actions/workflows/ci.yml) | Docker, OSMesa, LIBERO, `SmolVLA`, bitsandbytes | **Observation-aligned 7-DoF VLA ladder** (10 `libero_spatial` tasks, `n=50` paired frames, RTX 5090 Laptop 24 GB): `action_within_eps` (`ε=0.05`) fell **`100%` (BF16) → `48%` (INT8, `4.0%` gripper flips) → `2%` (NF4)**; CPU dynamic INT8 dropped to `6.0%` (`8.0%` gripper flips). [Report →](https://github.com/DawnofGenX/libero-vla-quant-suite/blob/main/docs/report.md) |
+
+### Additional Shipped Projects
+
+| Project | Summary |
 |---|---|
-| **[quant-regress](https://github.com/DawnofGenX/quant-regress)**<br>[![PyPI](https://img.shields.io/pypi/v/quant-regress)](https://pypi.org/project/quant-regress/) [![CI](https://github.com/DawnofGenX/quant-regress/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/quant-regress/actions/workflows/ci.yml) | CI gate for quantization damage on CPU. On a real Qwen2.5-0.5B-Instruct run, arithmetic accuracy fell **33.3% → 3.3%** (20/60 → 2/60; bootstrap 95% CI 18.3–43.3 pts) and sentiment **98.3% → 3.3%** at int8 — the model still ran and returned valid answers. An independent lm-eval baseline showed the same checkpoint's wikitext perplexity rise 17.0 → 243.5, so the lesson is *measure the task, don't assume the proxy sees it*. Every figure is regenerated by a committed script, and a test fails the build if one stops matching. ~6.8K LoC · 185 tests · CI py3.10–3.12 · ~395 PyPI downloads/month. |
-| **[CiteSure](https://github.com/DawnofGenX/citesure)**<br>[![PyPI](https://img.shields.io/pypi/v/citesure)](https://pypi.org/project/citesure/) [![Glama MCP server](https://glama.ai/mcp/servers/DawnofGenX/citesure/badges/score.svg)](https://glama.ai/mcp/servers/DawnofGenX/citesure) | Local citation verifier (MCP server + CLI). Checks whether a cited source actually *supports* the claim, not just whether the link is alive. Unverifiable claims return "can't verify" instead of a hallucinated verdict. Measured its own INT8 cliff: **86.1% → 66.7%** (93/108 → 72/108; entailment 0.9973 → 0.0274) — the measurement that motivated quant-regress. ~14.9K LoC · 422 tests · [PyPI 0.2.3](https://pypi.org/project/citesure/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.DawnofGenX/citesure) · [Glama](https://glama.ai/mcp/servers/DawnofGenX/citesure). |
-| **[Vishwas](https://github.com/DawnofGenX/vishwas)**<br>[![PyPI](https://img.shields.io/pypi/v/vishwas)](https://pypi.org/project/vishwas/) | Zero-cloud, CPU-only verification & safety platform. URLs, executables/APKs, documents (OCR) and images/audio get a plain-language verdict plus a confidence band, in 7 languages. Routing is deterministic — an LLM only narrates finished verdicts, behind a prompt-injection guard. ~47.7K LoC · 668 tests. |
-| **[UARTScope](https://github.com/DawnofGenX/uartscope)** | "Wireshark for microcontrollers." Bidirectional UART/I²C/SPI/CAN/Modbus decoders, CAN from vendor DBC files, live charts, threshold alerts, session record/replay with golden-baseline diffing, plugin marketplace, MQTT bridge. ~19.2K LoC · 277 tests. |
-
-Also shipped: **[newstack](https://github.com/DawnofGenX/newstack)** (zero-dependency stack scaffolder on PyPI — every starter proven green in CI) and **[InvoiceFlow](https://github.com/DawnofGenX/invoiceflow)** (open-source, explainable multi-agent accounts-payable platform with a live demo).
-
-Everything above runs with no cloud dependency and no API keys. CiteSure's fast path is fully offline with `--no-nli`; its NLI tier is opt-in and lazy-downloads a local model on first use.
+| **[`CiteSure`](https://github.com/DawnofGenX/citesure)** ([PyPI `0.2.3`](https://pypi.org/project/citesure/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.DawnofGenX/citesure) · [Glama](https://glama.ai/mcp/servers/DawnofGenX/citesure)) | 3-tier local LLM citation verifier (link/status → extraction → opt-in NLI cross-encoder) with first-class `"can't verify"` abstention; profiled `121 claim-pairs/s` FP32 on RTX 5090 Laptop 24 GB and caught a `19.4`-pt dynamic INT8 collapse (`93/108 → 72/108`). |
+| **[`Vishwas`](https://github.com/DawnofGenX/vishwas)** | Zero-cloud, deterministic WhatsApp verification pipeline (URL, APK, OCR, deepfake checks in 7 languages). Rejected an integration-passing detector at `0.54` AUC vs. a pre-committed `≥0.85` held-out bar. |
+| **[`UARTScope`](https://github.com/DawnofGenX/uartscope)** (`v2.3.0`) | Open-source Python/FastAPI embedded telemetry analyzer with 6 bidirectional decoders (UART/I²C/SPI/CAN from DBC/Modbus), MQTT bridge, session replay/diffing, and RF Sentinel wire-v2 decoding. |
 
 ---
 
-## 🎯 What I'm looking for
+## Selected Open Source Contributions
 
-- **Summer 2027 internship** (May–Aug 2027) in ML systems, evals, edge AI, or physical AI
-- **Part-time remote work** during term (available now)
-- Remote or hybrid; based in Mumbai (IST)
-
----
-
-## 🌱 Open source
-
-**18 merged bug-fix PRs into upstream OSS** (bokeh ×4, filelock ×3, SlowBooks-Pro-2026 ×2, atuin, dprint, fd, pipx, importlib_metadata, pytest-cov, more-itertools, pyparsing, pydantic-settings) — **64 merged PRs total** across all repos (incl. 2 awesome-list directory PRs), **37 open** (33 code PRs across 20 upstream repos + 4 directory PRs).
-
-<details>
-<summary>Proof: all 18 merged upstream bug-fix PRs</summary>
-
-- [atuin#4879](https://github.com/atuinsh/atuin/pull/4879) — fix(pty-proxy): skip fish pty-proxy exec when invoked with -c, -C, or script
-- [SlowBooks-Pro-2026#1233](https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1233) — Release retainage bills are dated the release day, not the PO's date (#1227)
-- [SlowBooks-Pro-2026#1232](https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1232) — A final pay application releases its retainage in one document (#1228)
-- [bokeh#15857](https://github.com/bokeh/bokeh/pull/15857) — fix: validate bounds of multi-index patch sub-indices
-- [dprint#1466](https://github.com/dprint/dprint/pull/1466) — feat: add DPRINT_AUTO_INSTALL env var
-- [fd#2224](https://github.com/sharkdp/fd/pull/2224) — fix: validate --threads value to prevent channel-capacity overflow panic (#2078)
-- [bokeh#15614](https://github.com/bokeh/bokeh/pull/15614) — fix(embed): resolve extension static root for symlinked installs
-- [bokeh#15587](https://github.com/bokeh/bokeh/pull/15587) — refactor(sphinxext): remove the bokeh-jinja directive
-- [bokeh#15568](https://github.com/bokeh/bokeh/pull/15568) — tests: report which imports isort wants reordered
-- [filelock#827](https://github.com/tox-dev/filelock/pull/827) — fix(read-write): use sqlite_master for read lock schema probe on older SQLite
-- [importlib_metadata#546](https://github.com/python/importlib_metadata/pull/546) — fix: better error message for broken Distribution objects (#508)
-- [pytest-cov#765](https://github.com/pytest-dev/pytest-cov/pull/765) — fix: resolve coverage config relative to pytest's rootdir (#692)
-- [more-itertools#1309](https://github.com/more-itertools/more-itertools/pull/1309) — fix: honour a falsey validator in bucket (#1308)
-- [pyparsing#684](https://github.com/pyparsing/pyparsing/pull/684) — fix: QuotedString octal, \x and \u escape translation broken by f-string bug (#679)
-- [pydantic-settings#1009](https://github.com/pydantic/pydantic-settings/pull/1009) — fix: handle bare typing.Dict in EnvSettingsSource.next_field (#1007)
-- [filelock#752](https://github.com/tox-dev/filelock/pull/752) — fix(read-write): honor instance defaults
-- [filelock#751](https://github.com/tox-dev/filelock/pull/751) — fix(marker): preserve live owners
-- [pipx#2041](https://github.com/pypa/pipx/pull/2041) — fix(upgrade): don't claim "latest version" for local-path installs
-
-</details>
-
-Also merged: [awesome-mcp-servers#1308](https://github.com/Sagargupta16/awesome-mcp-servers/pull/1308) and [#10593](https://github.com/TensorBlock/awesome-mcp-servers/pull/10593) (directory listings).
-
-**37 open PRs across 24 upstream repos (33 code + 4 directory):** eza (×5), IBM/mcp-context-forge (×4), onnxruntime (×3), PSyclone (×2), mypy (×2), pandas (×2), git-cliff (×2), pytest, jax, bokeh, plotly.py, attrs, tqdm, pygments, pyparsing, dprint, executorch, agentes-chat, appsmith, supabase; directory listings: [awesome-mcp-list](https://github.com/MobinX/awesome-mcp-list/pull/2150), [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/23602), [Awesome-LLM-Eval](https://github.com/onejune2018/Awesome-LLM-Eval/pull/147), [awesome-local-llm](https://github.com/rafska/awesome-local-llm/pull/524).
-
-The common thread: read the codebase, write the failing test first, make the smallest change that fixes the actual bug — not my symptom of it.
+- **Maintainer-merged behavior & feature fixes:** `bokeh` ×4, `filelock` ×3, `kpex` ×2, `agentes-chat` ×2, `atuin`, `dprint`, `fd`, `more-itertools`, `pyparsing`, `pipx`, `pytest-cov`, `importlib_metadata`, `pydantic-settings`.
+- **Selected open evaluation, inference & robotics PRs:**
+  - [`ShishirPatil/gorilla#1425`](https://github.com/ShishirPatil/gorilla/pull/1425) — guard `bfcl-eval`'s `QwenFCHandler` against malformed `<tool_call>` JSON missing `"arguments"` (4 live reproductions + regression test).
+  - [`microsoft/onnxruntime#34683`](https://github.com/microsoft/onnxruntime/pull/34683) — fix plugin-EP `MetaDef` ID collisions on `virtual_model.onnx`.
+  - [`google-deepmind/mujoco#4187`](https://github.com/google-deepmind/mujoco/pull/4187) — avoid fusing static child bodies with geoms into excluded parents.
+  - [`LMCache/LMCache#7679`](https://github.com/LMCache/LMCache/pull/7679) · [`#7680`](https://github.com/LMCache/LMCache/pull/7680) · [`#7682`](https://github.com/LMCache/LMCache/pull/7682) · [`#7683`](https://github.com/LMCache/LMCache/pull/7683) · [`#7692`](https://github.com/LMCache/LMCache/pull/7692) — SHM lock release, p2p timeout cancellation, prefetch lease safety, and contiguous staging.
+  - [`DLR-RM/stable-baselines3#2310`](https://github.com/DLR-RM/stable-baselines3/pull/2310) · [`#2311`](https://github.com/DLR-RM/stable-baselines3/pull/2311) · [`#2314`](https://github.com/DLR-RM/stable-baselines3/pull/2314) · [`Farama-Foundation/Gymnasium#1945`](https://github.com/Farama-Foundation/Gymnasium/pull/1945) · [`PX4/PX4-Autopilot#30500`](https://github.com/PX4/PX4-Autopilot/pull/30500)–[`#30502`](https://github.com/PX4/PX4-Autopilot/pull/30502).
 
 ---
 
-## ✍️ Writing
+## Writing
 
 - [Measurement-first engineering: what hardware, safety, and a 0.5B model taught me about "does it work?"](https://dev.to/dawnofgenx/measurement-first-engineering-what-hardware-safety-and-a-05b-model-taught-me-about-does-it-4g7f)
 - [Perplexity looked fine. Accuracy was 3.3%.](https://dev.to/dawnofgenx/perplexity-looked-fine-accuracy-was-33-hn2)
 - [I rejected a model that passed everyone else's benchmark](https://dev.to/dawnofgenx/i-rejected-a-model-that-passed-everyone-elses-benchmark-33gm)
 
----
+## Stack
 
-## 🛠️ Stack
+- **Languages & Systems:** Python, C++20, C, CMake, FastAPI, Docker, GitHub Actions CI, Linux
+- **AI Eval & Inference:** `vLLM`, ONNX Runtime (`v1.32.0`, CPU/CUDA EPs), `bfcl-eval`, `lm-eval`, Inspect AI, paired bootstrap & McNemar testing, FP8/INT4/NF4 quantization analysis, PyTorch, Hugging Face Transformers, MCP
+- **Physical AI & Embedded:** LIBERO, MuJoCo, `SmolVLA`, UART, I²C, SPI, CAN (DBC), Modbus, MQTT, ESP32, Raspberry Pi, Altium Designer
 
-- **Languages** — Python, C, TypeScript
-- **ML Systems & Edge AI** — PyTorch, Hugging Face Transformers, quantization & regression eval, local/CPU LLM inference, retrieval, MCP, OCR, deepfake detection
-- **Embedded & Physical AI** — UART, I²C, SPI, CAN (DBC), Modbus, MQTT, ESP32, Raspberry Pi, Arduino, Betaflight
-- **Backend & CI** — FastAPI, REST, WebSockets, pytest, GitHub Actions CI
+## Consistency & Contact
 
-## 📓 Consistency
+Daily dated arXiv `cs.LG` notes in [`DawnofGenX/devlog`](https://github.com/DawnofGenX/devlog).
 
-I keep a [public devlog](https://github.com/DawnofGenX/devlog) — one dated entry a day, each curating real arXiv cs.LG papers, so the learning is verifiable rather than claimed.
-
-## 📬 Connect
-
-- **Resume** — [PDF, one page](assets/priyansh-kansara-resume.pdf)
-- **Email** — [pkansara0412@gmail.com](mailto:pkansara0412@gmail.com)
-- **LinkedIn** — [linkedin.com/in/priyansh-kansara-a35826368](https://www.linkedin.com/in/priyansh-kansara-a35826368/)
-- **Portfolio** — https://dawnofgenx.github.io
-- **dev.to** — https://dev.to/dawnofgenx
-- **Client Services (WhatsApp Automation)** — [dawnofgenx.github.io/services](https://dawnofgenx.github.io/services)
-
----
-
-**Open to** ML Systems, Edge AI, and Physical AI internships — available for **part-time remote work now** and a **Summer 2027 internship**.
+- **Resume:** [One-page PDF](assets/priyansh-kansara-resume.pdf)
+- **Email:** [pkansara0412@gmail.com](mailto:pkansara0412@gmail.com)
+- **LinkedIn:** [linkedin.com/in/priyansh-kansara-a35826368](https://www.linkedin.com/in/priyansh-kansara-a35826368/)
+- **Portfolio:** https://dawnofgenx.github.io
+- **dev.to:** https://dev.to/dawnofgenx
